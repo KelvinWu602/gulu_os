@@ -1,36 +1,4 @@
 .section .data
-
-.align 8
-
-.org 0x1000
-__PML4E:
-    .quad       0x102007
-    .fill       255, 8, 0
-    .quad       0x102007
-    .fill       255, 8, 0
-
-.org 0x2000
-__PDPTE:
-    .quad       0x103003
-    .fill       511, 8, 0
-
-.org 0x3000
-__PDE:
-    .quad       0x000083
-    .quad       0x200083
-    .quad       0x400083
-    .quad       0x600083
-    .quad       0x800083
-    .quad       0xa00083
-    .quad       0xc00083
-    .quad       0xe00083
-    .quad       0x1000083
-    .quad       0x1200083
-    .quad       0x1400083
-    .quad       0x1600083
-    .quad       0x1800083
-    .fill       499, 8, 0
-
 /**
 GDT Entry
     Limit       Byte 0-1    段大小上限的低 16 位元（64-bit 模式下硬體直接忽略）。
@@ -143,5 +111,36 @@ entry64:
 
 go_to_kernel:
     .quad Start_Kernel
+
+.align 8
+
+.org 0x1000
+__PML4E:
+    .quad       0x102007
+    .fill       255, 8, 0
+    .quad       0x102007
+    .fill       255, 8, 0
+
+.org 0x2000
+__PDPTE:
+    .quad       0x103003
+    .fill       511, 8, 0
+
+.org 0x3000
+__PDE:
+    .quad       0x000083
+    .quad       0x200083
+    .quad       0x400083
+    .quad       0x600083
+    .quad       0x800083
+    .quad       0xa00083
+    .quad       0xc00083
+    .quad       0xe00083
+    .quad       0x1000083
+    .quad       0x1200083
+    .quad       0x1400083
+    .quad       0x1600083
+    .quad       0x1800083
+    .fill       499, 8, 0
 
 
